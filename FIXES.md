@@ -12,7 +12,7 @@ fix and fails the build loudly on upstream drift.
 |-----|-------|---------|--------------|
 | Modern `zstd` API compat | `cvis-views-zstd-compat.diff` | `replays/views.py` | `zstandard.ZstdDecompressor` present |
 | Silent BW-CP matching log | `cvis-matching-no-console.diff` | `replays/static/replays/cdb/cvis_dbg_matching.js` | `Unable to match` absent |
-| Hotkeys (openbw-replay-viewer v1.4) | `cvis-hotkeys.diff` | `replays/static/replays/viewer/infobar.js` | `jump_seconds`, `pan_camera` present |
+| Hotkeys (openbw-replay-viewer v1.4) | `cvis-hotkeys.diff` | `replays/static/replays/viewer/infobar.js` | `jump_seconds`, `pan_camera` present; `e.altKey` guard leaves modified browser shortcuts (Alt+Left history back) alone |
 | Dark mode toggle | `cvis-darkmode.diff` | `replays/static/replays/darkmode.css` (new), `replays/static/replays/darkmode.js` (new), `replays/templates/replays/index.html` | `cvis-theme-toggle` wired; gray `#b1b1b1` tone for `input[type="text"]`, `select`, `#game-slider` |
 | Bottom info dock | `cvis-bottom-dock.diff` | `replays/templates/replays/game_area.html`, `replays/templates/replays/resources_and_time_controls.html`, `replays/static/replays/viewer/infobar.css`, `replays/static/replays/viewer/infobar.js`, `replays/static/replays/viewer/start.js` | `bottom-info-dock`, `move_info_tab_to_dock`, `update_tech_tab`, `>Tech<` |
 | Track-on-select sidebar | `cvis-track-select.diff` | `replays/static/replays/cdb/cvis_dbg_lib.js`, `replays/static/replays/cdb/cvis_dbg_unitslist.js` | `cvis_activate_tracked_tab` |

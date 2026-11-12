@@ -14,6 +14,9 @@ fresh `docker build -t cvis .` reproduces them:
 - `cvis-sidebar-width.diff` (new): `.sidebar-cdb` `30vw` -> `25vw`
 - `verify_fixes.sh` (new): fails the build loudly when a committed fix is
   missing; `sh verify_fixes.sh --audit` reports the skipped sound build
+- Alt+Left fix: the arrow-key pan handler ignores `Alt`/`Ctrl`/`Meta`, so
+  browser shortcuts (Alt+Left history back) work natively (amends
+  `cvis-hotkeys.diff`)
 - `FIXES.md` (new): fix catalog with re-apply instructions
 - `Dockerfile`: apply steps for the three patches plus the verify step
 - Sound fix stays out of scope (needs a WASM rebuild; binaries not committed)

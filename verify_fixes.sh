@@ -49,6 +49,7 @@ check_absent "replays/static/replays/cdb/cvis_dbg_matching.js" "Unable to match"
 # Hotkeys ported from openbw-replay-viewer v1.4 (cvis-hotkeys.diff).
 check_present "replays/static/replays/viewer/infobar.js" "jump_seconds" "hotkey time jumps"
 check_present "replays/static/replays/viewer/infobar.js" "pan_camera" "hotkey camera pan"
+check_present "replays/static/replays/viewer/infobar.js" "e.altKey" "modified keys left to browser"
 
 # Dark mode toggle (cvis-darkmode.diff).
 check_present "replays/templates/replays/index.html" "cvis-theme-toggle" "dark mode toggle wiring"

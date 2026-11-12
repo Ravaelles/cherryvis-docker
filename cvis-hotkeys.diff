@@ -1,6 +1,6 @@
 --- a/replays/static/replays/viewer/infobar.js
 +++ b/replays/static/replays/viewer/infobar.js
-@@ -99,18 +99,55 @@
+@@ -99,18 +99,60 @@
  
    function isWithinHTMLInput(e) {
      var target = e.target ? e.target : e.srcElement;
@@ -21,7 +21,12 @@
  
 +  // Hold-to-pan with arrow keys (JS fallback: old WASM disables SDL keyboard).
 +  // Uses the same Embind API as cvis_dbg (get_screen_info / set_screen_center_position).
++  // Never hijack modified browser shortcuts (Alt+Left history back,
++  // Ctrl/Cmd+arrows, ...): leave them to the browser, no preventDefault.
 +  $(document).keydown(function(e) {
++    if (e.altKey || e.ctrlKey || e.metaKey) {
++      return;
++    }
 +    if (isWithinHTMLInput(e)) {
 +      return;
 +    }
