@@ -4,9 +4,9 @@ RUN git clone https://github.com/TorchCraft/TorchCraftAI.git \
 	&& cd TorchCraftAI/3rdparty/openbw \
 	&& git clone https://github.com/OpenBW/bwapi.git \
 	&& cd ../../scripts/cherryvis \
-	&& git clone https://github.com/OpenBW/openbw.git \
+	&& git clone https://github.com/Ravaelles/openbw.git \
 	&& cd openbw \
-	&& git checkout 4091cad0823eedef60283f1a9dc1fb55cc1793d7 \
+	&& git checkout c3ba716ada327688235aebf99f4ddd10df0b6bcc \
 	&& git apply --whitespace=nowarn ../openbw_patch.diff \
 	&& cd .. \
 	&& ./build_js.sh
