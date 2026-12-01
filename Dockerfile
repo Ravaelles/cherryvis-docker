@@ -1,7 +1,12 @@
 FROM trzeci/emscripten:sdk-tag-1.38.13-64bit AS builder
 
+# TorchCraftAI is pinned, not floating: upstream moves and our cvis-*.diffs
+# below are verified against afce4b6 (all verify_fixes.sh checks pass on it).
+# Rebuilds stay reproducible; verify_fixes.sh still fails loudly on drift.
 RUN git clone https://github.com/TorchCraft/TorchCraftAI.git \
-	&& cd TorchCraftAI/3rdparty/openbw \
+	&& cd TorchCraftAI \
+	&& git checkout afce4b6004712e2c32ab825ad705608f8c042fc8 \
+	&& cd 3rdparty/openbw \
 	&& git clone https://github.com/OpenBW/bwapi.git \
 	&& cd ../../scripts/cherryvis \
 	&& git clone https://github.com/OpenBW/openbw.git \
